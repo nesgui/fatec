@@ -40,8 +40,10 @@ export default function SupportPage({ params }: Props) {
           <div className="row g-4" data-reveal="stagger">
             {funds.map((f) => (
               <div className="col-md-4" key={f.title}>
-                <div className="feature-card h-100">
-                  <i className={`ph ${f.icon} fs-2 text-primary d-block mb-3`} aria-hidden="true" />
+                <div className="feature-card card-inline-sm h-100">
+                  <span className="icon-chip icon-chip-lg mb-3" aria-hidden="true">
+                    <i className={`ph ${f.icon}`} />
+                  </span>
                   <h3 className="h4">{f.title}</h3>
                   <p className="mb-0">{f.text}</p>
                 </div>
@@ -67,14 +69,21 @@ export default function SupportPage({ params }: Props) {
                       <i className="ph ph-whatsapp-logo me-1" aria-hidden="true" /> {common('whatsappShort')}
                     </a>
                   )}
-                  <a href={`mailto:${siteConfig.email}`} className="btn btn-outline-light text-break">
-                    <i className="ph ph-envelope-simple me-1" aria-hidden="true" /> {siteConfig.email}
-                  </a>
                 </div>
+                {/* L'e-mail en lien texte : trois boutons de largeurs inégales passaient sur deux lignes */}
+                <p className="mt-3 mb-0">
+                  <i className="ph ph-envelope-simple me-1" aria-hidden="true" />
+                  <a href={`mailto:${siteConfig.email}`} className="text-white fw-semibold text-break">
+                    {siteConfig.email}
+                  </a>
+                </p>
               </div>
             </div>
             <div className="col-lg-5">
               <div className="feature-card h-100 d-flex flex-column justify-content-center">
+                <span className="icon-chip icon-chip-lg mb-3" aria-hidden="true">
+                  <i className="ph ph-handshake" />
+                </span>
                 <h2 className="h3 mb-3">{t('partnerTitle')}</h2>
                 <p className="mb-3">{t('partnerText')}</p>
                 <a href={`mailto:${siteConfig.email}`} className="fw-semibold text-break">

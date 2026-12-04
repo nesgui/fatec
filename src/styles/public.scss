@@ -237,7 +237,11 @@ h3 {
   align-items: center;
   // Aplat bordeaux de la brochure. TODO : une vraie photo de la faculté le moment venu :
   // background: linear-gradient(rgba($brand-dark, 0.8), rgba($brand-dark, 0.8)), url('/images/hero.jpg') center / cover;
-  background: $brand-dark;
+  // Halo plus chaud derrière la carte d'Afrique + vignette discrète : de la profondeur sans photo.
+  background:
+    radial-gradient(ellipse 60% 70% at 78% 45%, rgba($logo-red, 0.35), transparent 70%),
+    linear-gradient(180deg, $brand-dark 0%, #440f07 100%);
+  background-color: $brand-dark;
   overflow: hidden;
 
   .hero-watermark {
@@ -284,11 +288,31 @@ h3 {
     border-radius: $border-radius-lg;
     border: 1px solid rgba($ink, 0.12);
     padding: 1.5rem 1.75rem;
+    box-shadow: 0 18px 40px -24px rgba($ink, 0.35); // la carte « flotte » au-dessus du bandeau
   }
   .time-item {
     display: flex;
     gap: 1rem;
     align-items: center;
+    min-width: 0;
+  }
+  .time-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--sand);
+    color: var(--brand);
+    font-size: 1.35rem;
+  }
+  // Séparateurs verticaux entre les trois coordonnées (une seule ligne à partir de 992 px)
+  @media (min-width: 992px) {
+    .row > [class*='col-'] + [class*='col-'] .time-item {
+      border-left: 1px solid rgba($ink, 0.1);
+      padding-left: 1.5rem;
+    }
   }
   .time-label {
     font-size: 0.9rem;
@@ -325,6 +349,62 @@ h3 {
 .contact-card a {
   font-weight: 600;
   text-decoration: none;
+}
+
+// Pastille d'icône commune (coordonnées, contact, soutien) : même forme que celles de l'accueil
+.icon-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.icon-chip-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 1.7rem;
+}
+
+// Page Contact : adresse en grande carte avec photo, autres moyens en lignes compactes
+.contact-address {
+  padding: 0;
+  overflow: hidden;
+  > .d-flex {
+    padding: 1.75rem 2rem 2rem;
+  }
+}
+.contact-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 442 / 146;
+  object-fit: cover;
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: auto;
+  padding: 1.25rem 1.5rem;
+}
+.contact-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $secondary;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0;
+}
+.contact-row p {
+  font-size: 1.15rem;
+}
+.min-width-0 {
+  min-width: 0;
 }
 
 .empty-state {
@@ -417,7 +497,10 @@ h3 {
   color: inherit;
   text-decoration: none;
   .feature-card {
-    transition: border-color 0.15s ease;
+    transition:
+      border-color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      translate 200ms var(--ease-out);
   }
   h3 {
     text-decoration: underline 1px transparent;
@@ -425,9 +508,12 @@ h3 {
     transition: text-decoration-color 0.15s ease;
   }
   // Survol réservé aux souris : au doigt, l'état resterait « collé » après le tap.
+  // La carte se soulève de 3 px : elle se lit comme cliquable, sans effet de manège.
   @media (hover: hover) and (pointer: fine) {
     &:hover .feature-card {
       border-color: var(--brand);
+      translate: 0 -3px;
+      box-shadow: 0 14px 30px -18px rgba($ink, 0.4);
     }
     &:hover h3 {
       text-decoration-color: currentColor;
@@ -435,8 +521,15 @@ h3 {
   }
 }
 .program-card {
+  // Colonne flexible : les badges de durée s'alignent en bas de chaque carte d'une même rangée
+  display: flex;
+  flex-direction: column;
   h3 {
     font-size: 1.4rem;
+  }
+  > .d-flex:last-child {
+    margin-top: auto;
+    margin-bottom: 0 !important;
   }
 }
 .program-level {
@@ -450,6 +543,86 @@ h3 {
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--ink) !important;
+}
+// ---- Formations : détail repliable (ProgramDetails.tsx) -----------------------
+// Téléphone : replié derrière un bouton ; la hauteur s'anime via grid-template-rows 0fr → 1fr.
+// À partir de 768 px : toujours ouvert, bouton masqué, et le détail remplit la carte
+// pour que les conditions d'admission restent calées en bas.
+.program-details-toggle {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .program-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; // replié : ni lu par les lecteurs d'écran, ni atteignable au clavier
+    transition:
+      grid-template-rows 280ms var(--ease-out),
+      visibility 0s linear 280ms;
+    &.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 280ms var(--ease-out),
+        visibility 0s;
+    }
+  }
+  .program-details-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .program-details-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba($brand, 0.25);
+    border-radius: $border-radius;
+    background: transparent;
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 1rem;
+    i {
+      transition: rotate 280ms var(--ease-out);
+    }
+    &[aria-expanded='true'] i {
+      rotate: 180deg;
+    }
+    &:active {
+      background: rgba($brand, 0.06);
+    }
+  }
+  // Ouvert : le filet du titre « Conditions d'admission » suffit, pas d'espace inutile au-dessus
+  .program-details.is-open + .program-details-toggle {
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 768px) {
+  .program-details,
+  .program-details-inner {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .program-details,
+  .program-details.is-open,
+  .program-details-toggle i {
+    transition: none;
+  }
+}
+
+// Conditions d'admission : séparées par un filet et calées en bas de la carte,
+// pour qu'elles tombent à la même hauteur sur toute une rangée.
+.program-admission-title {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba($ink, 0.1);
 }
 .program-specs {
   list-style: none;
@@ -543,6 +716,11 @@ h3 {
   display: grid;
   gap: 1rem;
   max-width: 52rem;
+  // Grand écran : deux colonnes, la liste n'occupe plus la moitié gauche seulement
+  @media (min-width: 992px) {
+    max-width: none;
+    grid-template-columns: repeat(2, 1fr);
+  }
   li {
     counter-increment: art;
     position: relative;
@@ -575,10 +753,24 @@ h3 {
 
 // ---- 7. Pages intérieures -------------------------------------------
 .page-hero {
+  position: relative;
+  overflow: hidden;
   background: var(--sand);
   padding-block: clamp(3rem, 7vw, 5rem);
+  border-bottom: 1px solid rgba($brand, 0.08);
   h1 {
     font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+  // Filigrane du logo, rogné par le bas du bandeau : présence de la marque sans voler la vedette au titre
+  .page-hero-watermark {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    height: 150%;
+    width: auto;
+    translate: 0 -40%;
+    opacity: 0.07;
+    pointer-events: none;
   }
 }
 
@@ -714,6 +906,9 @@ h3 {
 
 // ---- En-tête des pages intérieures : même geste, plus court ------------
 .page-hero {
+  .page-hero-watermark {
+    animation: fade 700ms ease-out backwards;
+  }
   h1 {
     animation: type-in 480ms var(--ease-out) backwards;
   }
@@ -790,6 +985,9 @@ a .ph-arrow-up-right {
   }
   .site-header .navbar-nav .nav-link::after {
     transition: none;
+  }
+  .card-link:hover .feature-card {
+    translate: none;
   }
   a:hover .ph-arrow-right,
   a:hover .ph-arrow-up-right {
@@ -1006,6 +1204,45 @@ select {
       display: none;
     }
   }
+  // Boutons : 16 px sur téléphone, pour que le libellé et sa flèche tiennent sur une ligne
+  .btn {
+    font-size: 1rem;
+  }
+  .btn-lg {
+    font-size: 1.1rem;
+    width: 100%;
+  }
+  // Boutons isolés dans le contenu (Admissions, Formations…) : pleine largeur, comme ceux du bandeau
+  .section .btn-outline-primary,
+  .section .btn-primary:not(.btn-sm) {
+    width: 100%;
+  }
+
+  // Cartes « icône + titre + texte » (étapes d'inscription, dons) : icône à gauche du titre,
+  // au lieu d'une ligne entière pour elle seule. Les cartes raccourcissent d'un tiers.
+  .steps .feature-card,
+  .card-inline-sm {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+    > :not(:first-child) {
+      grid-column: 2;
+    }
+    > :first-child {
+      grid-row: 1;
+      margin-bottom: 0 !important;
+    }
+    // Le texte reprend toute la largeur sous la ligne icône + titre
+    > p:last-child {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+    }
+    h3 {
+      margin-bottom: 0;
+    }
+  }
+
   // Boutons principaux empilés en pleine largeur : cibles larges, à portée du pouce
   .hero-actions .btn,
   .cta-band .btn {
@@ -1022,6 +1259,16 @@ select {
   .feature-card {
     padding: 1.5rem;
   }
+  // La règle .feature-card ci-dessus remettrait une marge autour de la photo : elle reste bord à bord
+  .contact-address {
+    padding: 0;
+  }
+  .contact-address > .d-flex {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .contact-row {
+    padding: 1rem 1.25rem;
+  }
   .page-hero h1 {
     font-size: clamp(2rem, 9vw, 2.4rem);
   }
@@ -1031,6 +1278,13 @@ select {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
+    > div {
+      width: 100%;
+    }
+    // Boutons empilés en pleine largeur, comme ceux du bandeau d'accueil
+    .d-flex.flex-wrap > .btn {
+      width: 100%;
+    }
     .founder-photo {
       width: 140px;
       height: 140px;
@@ -1046,8 +1300,9 @@ select {
     i {
       margin-top: 0.2rem;
     }
+    // Le libellé prend toute la ligne (moins l'icône) : le badge passe dessous au lieu de l'écraser
     > span:not(.badge-required) {
-      flex: 1 1 0;
+      flex: 1 1 calc(100% - 2.05rem);
       min-width: 0;
     }
     .badge-required {
@@ -1090,5 +1345,195 @@ select {
       max-width: 22rem;
       scroll-snap-align: start;
     }
+  }
+}
+
+// =====================================================================
+//  11. Contenus du prospectus : formations détaillées, équipe, galerie
+// =====================================================================
+.program-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.program-format {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink) !important;
+  i {
+    color: var(--gold-text);
+    margin-top: 0.2rem;
+  }
+}
+.program-admission {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  li {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: $secondary;
+  }
+  i {
+    flex: none;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+}
+
+.prospectus-card {
+  height: auto;
+  border-color: rgba($brand, 0.3);
+}
+.prospectus-icon {
+  flex: none;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--brand);
+}
+
+// Fondateur : chiffre clé du corps professoral
+.faculty-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.3rem;
+  color: var(--brand);
+  i {
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+}
+
+// ---- Équipe ----------------------------------------------------------------
+.person-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid rgba($ink, 0.12);
+  border-radius: $border-radius-lg;
+}
+.person-initials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand);
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.person-name {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.person-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  color: var(--gold-text);
+  font-weight: 600;
+}
+.team-subtitle {
+  font-size: 1.5rem;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  li {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba($ink, 0.08);
+  }
+}
+.team-role {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+.faculty-dept {
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($ink, 0.12);
+  h4 {
+    font-size: 1.1rem;
+    color: var(--brand);
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+}
+
+// ---- Galerie ----------------------------------------------------------------
+// Grille sans trou : portraits sur deux rangées, un paysage sur deux colonnes (4 colonnes × 2 rangées,
+// puis 2 colonnes × 4 rangées sur tablette et téléphone).
+.life-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;
+  gap: 0.75rem;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $border-radius-lg;
+  }
+  .is-portrait {
+    grid-row: span 2;
+    object-position: top;
+  }
+  .is-wide {
+    grid-column: span 2;
+    object-position: center 12%; // photo de groupe : garder les têtes et les toques dans le cadre
+  }
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 170px;
+  }
+  @media (max-width: 575.98px) {
+    grid-auto-rows: 130px;
+    gap: 0.5rem;
+  }
+}
+
+.admissions-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 10px 30px rgba($ink, 0.15);
+}
+// Bouton du prospectus : sur une ligne à partir de 768 px, peut passer à la ligne sur téléphone
+.prospectus-btn {
+  flex: none;
+  @media (min-width: 768px) {
+    white-space: nowrap;
+  }
+  @media (max-width: 767.98px) {
+    width: 100%;
   }
 }

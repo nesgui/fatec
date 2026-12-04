@@ -5,6 +5,7 @@ import { setRequestLocale } from 'next-intl/server';
 
 import { CampusBlock, FounderBlock, ProgramCard, ValuesList } from '@/components/site/blocks';
 import { academicYear, programs } from '@/config/academics';
+import { doctorsCount } from '@/config/people';
 import { siteConfig } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -15,7 +16,6 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
 
   const t = useTranslations('Home');
   const common = useTranslations('Common');
-  const programsT = useTranslations('ProgramsPage');
   const l = locale as Locale;
 
   return (
@@ -45,6 +45,9 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
             <div className="row g-4 align-items-center">
               <div className="col-md-6 col-lg-4">
                 <div className="time-item">
+                  <span className="time-icon" aria-hidden="true">
+                    <i className="ph ph-map-pin-line" />
+                  </span>
                   <div>
                     <p className="time-label">{t('infoLocation')}</p>
                     <a href={siteConfig.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="time-value d-block">
@@ -55,6 +58,9 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
               </div>
               <div className="col-md-6 col-lg-4">
                 <div className="time-item">
+                  <span className="time-icon" aria-hidden="true">
+                    <i className="ph ph-phone" />
+                  </span>
                   <div>
                     <p className="time-label">{t('infoCall')}</p>
                     <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} className="time-value d-block">
@@ -65,6 +71,9 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
               </div>
               <div className="col-md-6 col-lg-4">
                 <div className="time-item">
+                  <span className="time-icon" aria-hidden="true">
+                    <i className="ph ph-envelope-simple" />
+                  </span>
                   <div className="text-break">
                     <p className="time-label">{t('infoWrite')}</p>
                     <a href={`mailto:${siteConfig.email}`} className="time-value d-block">
@@ -81,7 +90,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
       {/* 3. Mission + valeurs E.O.E */}
       <section className="section">
         <div className="container">
-          <div className="row g-4 g-lg-5 align-items-center">
+          <div className="row g-4 g-lg-5 align-items-start">
             <div className="col-lg-6">
               <span data-reveal className="eyebrow">{t('missionEyebrow')}</span>
               <h2 data-reveal="type" className="section-title">{t('missionTitle')}</h2>
@@ -107,9 +116,19 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
       <section className="section">
         <div className="container">
           <FounderBlock locale={l} eyebrow={t('founderEyebrow')}>
-            <Link href="/la-faculte" className="btn btn-outline-primary">
-              {t('founderCta')} <i className="ph ph-arrow-right ms-1" aria-hidden="true" />
-            </Link>
+            {/* Preuve de sérieux : le nombre de docteurs du corps professoral (config/people.ts) */}
+            <p className="faculty-stat mb-4">
+              <i className="ph ph-student" aria-hidden="true" />
+              {t('facultyStat', { count: doctorsCount })}
+            </p>
+            <div className="d-flex flex-wrap gap-3">
+              <Link href={{ pathname: '/la-faculte', hash: 'equipe' }} className="btn btn-primary">
+                {t('facultyCta')}
+              </Link>
+              <Link href="/la-faculte" className="btn btn-outline-primary">
+                {t('founderCta')} <i className="ph ph-arrow-right ms-1" aria-hidden="true" />
+              </Link>
+            </div>
           </FounderBlock>
         </div>
       </section>
@@ -123,7 +142,7 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
               {t('seeAll')}
             </Link>
           </div>
-          <p data-reveal className="lead-muted mb-4">{programsT('modes')}</p>
+          <p data-reveal className="lead-muted mb-4">{t('programsLead')}</p>
           {/* Sur téléphone : défilement horizontal (scroll-snap) au lieu de six cartes empilées */}
           <div className="row g-4 program-scroller" data-reveal="stagger">
             {programs.map((p) => (

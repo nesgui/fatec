@@ -18,10 +18,12 @@ export const siteConfig = {
   },
   // Photo extraite de l'affiche des inscriptions 2024-2025 (basse résolution).
   // TODO : remplacer par une vraie photo du campus en haute résolution (format paysage, 1600 px de large minimum).
-  campusPhoto: { src: asset('/images/campus.jpg'), width: 442, height: 146 },
+  // Image d'aperçu des liens partagés (1200 × 630). Recomposée depuis le logo et les couleurs du site.
+  shareImage: { src: asset('/images/og-fatec.jpg') },
+  campusPhoto:{ src: asset('/images/campus.jpg'), width: 442, height: 146 },
   founder: {
-    name: 'Rév. Dr. Paul M. Mpindi, PhD',
-    // TODO : photo recadrée depuis la brochure (basse résolution) → remplacer par l'original.
+    name: 'Rév. Dr Paul Mbunga Mpindi, PhD', // même écriture que dans config/people.ts
+    // Photo détourée de la page de garde du prospectus 10-2025 (haute définition). Il est aussi le Doyen.
     photo: asset('/images/fondateur.jpg')
   },
   address: {
@@ -40,6 +42,12 @@ export const siteConfig = {
   email: 'fatecrdc@gmail.com',
   website: 'https://www.fatecrdc.org'
 } as const;
+
+/**
+ * Adresse publique du site (origine seule, sans le préfixe basePath, déjà inclus dans les chemins).
+ * GitHub Pages : fournie au build par NEXT_PUBLIC_SITE_URL (voir .github/workflows/deploy.yml).
+ */
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || siteConfig.website;
 
 /** Lien WhatsApp avec un message pré-rempli, ou null si aucun numéro n'est configuré. */
 export function whatsappUrl(message?: string): string | null {
