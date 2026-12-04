@@ -11,7 +11,7 @@ import RevealObserver from '@/components/site/RevealObserver';
 import SiteFooter from '@/components/site/SiteFooter';
 import SiteHeader from '@/components/site/SiteHeader';
 import WhatsAppButton from '@/components/site/WhatsAppButton';
-import { siteConfig } from '@/config/site';
+import { siteConfig, siteUrl } from '@/config/site';
 import { routing } from '@/i18n/routing';
 
 const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
@@ -43,8 +43,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = await getTranslations({ locale, namespace: 'Metadata' });
   const name = `${siteConfig.shortName} – ${siteConfig.name[locale]}`;
   return {
+    // Adresse absolue du site : les aperçus de lien (WhatsApp, Facebook) exigent des URL d'image complètes.
+    metadataBase: new URL(siteUrl),
     title: { default: name, template: `%s | ${siteConfig.shortName}` },
-    description: t('description')
+    description: t('description'),
+    // Aperçu affiché quand un lien du site est partagé, sur WhatsApp en particulier.
+    openGraph: {
+      type: 'website',
+      siteName: name,
+      locale: locale === 'fr' ? 'fr_CD' : 'en_US',
+      images: [{ url: siteConfig.shareImage.src, width: 1200, height: 630, alt: siteConfig.name[locale] }]
+    }
   };
 }
 

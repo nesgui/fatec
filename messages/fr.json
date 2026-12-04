@@ -31,12 +31,13 @@
     "valueEfficaciteSub": "ministérielle",
     "founder": "Fondateur",
     "whatsapp": "Écrire sur WhatsApp",
-    "whatsappShort": "WhatsApp"
+    "whatsappShort": "WhatsApp",
+    "founderAndDean": "Fondateur et Doyen"
   },
   "Home": {
     "heroEyebrow": "Faculté de Théologie Évangélique du Congo",
     "heroTitle": "Vous servez déjà. Formez-vous pour servir mieux.",
-    "heroText": "Licence (3 ans), Master (2 ans) et Doctorat (4 ans), en journée, en soirée ou en ligne : des connaissances bibliques, théologiques et pastorales au service de l’œuvre de Dieu.",
+    "heroText": "Licence (3 ans), Master (2 ans) et Doctorats (3 à 4 ans), en journée ou en soirée au campus de Kinshasa, et la Licence aussi en ligne : des connaissances bibliques, théologiques et pastorales au service de l’œuvre de Dieu.",
     "heroCtaPrograms": "Découvrir nos formations",
     "heroCtaApply": "Candidater",
     "infoLocation": "Kinshasa, RDC",
@@ -60,7 +61,17 @@
     "campusEyebrow": "Notre campus",
     "campusTitle": "Au cœur de Kinshasa",
     "campusText": "La FATEC vous accueille sur le Boulevard Triomphal, en diagonale du Palais du Peuple. Cours en journée ou en soirée, pour concilier études et ministère.",
-    "campusPhotoAlt": "Les bâtiments de la FATEC sur le Boulevard Triomphal à Kinshasa"
+    "campusPhotoAlt": "Les bâtiments de la FATEC sur le Boulevard Triomphal à Kinshasa",
+    "programsLead": "De l’année préparatoire au doctorat, plus deux programmes spéciaux et l’École des Mamans Pasteurs.",
+    "facultyStat": "{count} docteurs (PhD) enseignent à la FATEC",
+    "facultyCta": "Découvrir l’équipe"
+  },
+  "NotFound": {
+    "eyebrow": "Erreur 404",
+    "title": "Page introuvable",
+    "text": "Cette page n’existe pas ou a été déplacée. Le lien que vous avez suivi est peut-être ancien ou mal recopié.",
+    "suggestions": "Vous cherchiez peut-être :",
+    "home": "Retour à l’accueil"
   },
   "Placeholder": {
     "soon": "Cette page sera bientôt disponible. En attendant, notre secrétariat répond à toutes vos questions.",
@@ -119,18 +130,30 @@
     "footer": "Espace d’administration"
   },
   "ProgramsPage": {
-    "intro": "La FATEC propose des formations du premier cycle au doctorat, ainsi qu’un institut de langues bibliques et une école pour les épouses de pasteurs.",
+    "showDetails": "Voir le détail",
+    "hideDetails": "Masquer le détail",
+    "intro": "De l’année préparatoire au doctorat : un cursus Licence-Master-Doctorat complet, deux programmes spéciaux et l’École des Mamans Pasteurs.",
     "year": "Année académique {year}",
     "modes": "Modalités : en présentiel au campus de Kinshasa, cours en journée ou en soirée, ou en ligne.",
     "specializations": "Spécialisations",
     "languages": "Langues enseignées",
-    "detailsSoon": "Durée, horaires et frais académiques de chaque formation : renseignez-vous auprès du chargé d’inscription.",
+    "detailsSoon": "Horaires et frais académiques de chaque formation : renseignez-vous auprès du chargé d’inscription.",
     "ctaTitle": "Prêt à vous inscrire ?",
     "ctaText": "Découvrez les étapes d’inscription et les pièces à préparer.",
     "ctaButton": "Voir les admissions",
     "detailsContact": "Nous contacter",
     "alsoOnline": "Aussi en ligne",
-    "onlineNote": "En ligne : la Licence est proposée à distance ; le Master en ligne est annoncé."
+    "options": "Options",
+    "tracks": "Filières",
+    "admission": "Conditions d’admission",
+    "lmdTitle": "Le cursus Licence-Master-Doctorat",
+    "lmdText": "Un parcours progressif, de l’année préparatoire au doctorat.",
+    "specialTitle": "Programmes spéciaux et écoles",
+    "specialText": "Pour les leaders déjà très engagés, les futurs exégètes et traducteurs, et les épouses de pasteurs.",
+    "pdfTitle": "Le programme complet des cours",
+    "pdfText": "Tous les cours, année par année, avec leur volume horaire : téléchargez le prospectus officiel de la FATEC.",
+    "pdfButton": "Télécharger le prospectus",
+    "pdfMeta": "PDF, 3,6 Mo"
   },
   "AdmissionsPage": {
     "intro": "Les inscriptions pour l’année académique {year} sont ouvertes.",
@@ -159,7 +182,10 @@
     "confessionLink": "Lire la confession de foi",
     "contactTitle": "Une question sur l’inscription ?",
     "contactText": "Écrivez au chargé d’inscription de la FATEC :",
-    "contactWhatsapp": "Ou sur WhatsApp :"
+    "contactWhatsapp": "Ou sur WhatsApp :",
+    "posterAlt": "Affiche officielle : inscriptions en cours pour l’année académique 2026-2027",
+    "byProgram": "Les conditions propres à chaque programme (Licence, Master, Doctorats, VIP, ISLETB, École des Mamans Pasteurs) sont détaillées sur la page Formations.",
+    "byProgramLink": "Voir les conditions par programme"
   },
   "AboutPage": {
     "intro": "Former des serviteurs et servantes de Dieu pour un ministère chrétien efficace, puissant et productif.",
@@ -167,7 +193,16 @@
     "confessionTitle": "Confession de foi",
     "confessionIntro": "Nous croyons que :",
     "translationNote": "",
-    "campusTitle": "Notre campus"
+    "campusTitle": "Notre campus",
+    "teamEyebrow": "Notre équipe",
+    "leadershipTitle": "La direction de la Faculté",
+    "boardTitle": "Conseil d’administration",
+    "facultyTitle": "Corps professoral",
+    "facultyText": "{count} docteurs (PhD), entourés de pasteurs expérimentés, répartis par département.",
+    "lifeEyebrow": "Vie académique",
+    "lifeTitle": "La FATEC en images",
+    "lifeText": "Cérémonies, enseignements et moments de vie de la Faculté.",
+    "photoAlt": "Vie académique à la FATEC, photo {n}"
   },
   "ContactPage": {
     "intro": "Le secrétariat et le chargé d’inscription vous répondent.",

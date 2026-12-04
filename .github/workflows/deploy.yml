@@ -37,6 +37,8 @@ jobs:
         run: |
           rm -f src/proxy.ts
           rm -rf "src/app/[locale]/(admin)"
+          # « instant » exige Cache Components, désactivé en export statique (voir next.config.ts)
+          sed -i '/^export const instant = false;$/d' "src/app/[locale]/(site)/[...rest]/page.tsx"
 
       - id: pages
         uses: actions/configure-pages@v5
@@ -46,6 +48,8 @@ jobs:
           NEXT_PUBLIC_STATIC_EXPORT: '1'
           # "/fatec" pour un site de projet (utilisateur.github.io/fatec), vide pour un domaine personnalisé
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Origine du site (https://utilisateur.github.io) : URL absolue de l'image d'aperçu des liens partagés
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.origin }}
         run: |
           npx next build
           node scripts/static-extras.mjs

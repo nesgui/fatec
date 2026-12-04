@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { use } from 'react';
 import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -23,7 +24,7 @@ export default function ContactPage({ params }: Props) {
   const pages = useTranslations('Pages');
   const wa = whatsappUrl();
 
-  const items = [
+  const [address, ...channels] = [
     {
       icon: 'ph-map-pin',
       label: t('address'),
@@ -77,14 +78,42 @@ export default function ContactPage({ params }: Props) {
       <section className="section">
         <div className="container">
           <div className="row g-4" data-reveal="stagger">
-            {items.map((it) => (
-              <div className="col-md-6 col-xl-3" key={it.label}>
-                <div className="feature-card contact-card">
-                  <h2 className="h4">{it.label}</h2>
-                  <p className="mb-0">{it.content}</p>
+            {/* Adresse : la carte principale, avec la photo du campus pour reconnaître le bâtiment */}
+            <div className="col-lg-6">
+              <div className="feature-card contact-card contact-address">
+                <Image
+                  src={siteConfig.campusPhoto.src}
+                  alt=""
+                  width={siteConfig.campusPhoto.width}
+                  height={siteConfig.campusPhoto.height}
+                  sizes="(min-width: 992px) 50vw, 100vw"
+                  className="contact-photo"
+                />
+                <div className="d-flex gap-3">
+                  <span className="icon-chip" aria-hidden="true">
+                    <i className={`ph ${address.icon}`} />
+                  </span>
+                  <div>
+                    <h2 className="h4">{address.label}</h2>
+                    <p className="mb-0">{address.content}</p>
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
+            {/* Téléphone, e-mail, WhatsApp : lignes compactes, une par moyen de contact */}
+            <div className="col-lg-6 d-grid gap-3 align-content-start">
+              {channels.map((it) => (
+                <div className="feature-card contact-card contact-row" key={it.label}>
+                  <span className="icon-chip" aria-hidden="true">
+                    <i className={`ph ${it.icon}`} />
+                  </span>
+                  <div className="min-width-0">
+                    <h2 className="contact-label">{it.label}</h2>
+                    <p className="mb-0">{it.content}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

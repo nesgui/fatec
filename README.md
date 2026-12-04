@@ -70,8 +70,8 @@ Le site public est publié automatiquement sur **https://nesgui.github.io/fatec/
 
 L'hébergement définitif (étape 5), avec base de données et administration, nécessitera un serveur Node.js.
 
-Tester l'export en local (sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`) : retirer temporairement `src/proxy.ts`
-et le dossier `(admin)`, puis `NEXT_PUBLIC_STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/fatec npx next build && node scripts/static-extras.mjs`.
+Tester l'export en local (sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`) : retirer temporairement `src/proxy.ts`,
+le dossier `(admin)` et la ligne `export const instant = false;` de `(site)/[...rest]/page.tsx`, puis `NEXT_PUBLIC_STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/fatec npx next build && node scripts/static-extras.mjs`.
 
 ## Avancement
 
