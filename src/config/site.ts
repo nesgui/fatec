@@ -43,6 +43,31 @@ export const siteConfig = {
   website: 'https://www.fatecrdc.org'
 } as const;
 
+type T = { fr: string; en: string };
+
+/**
+ * Informations prévues par la maquette de l'accueil (décembre 2026) mais pas encore transmises par la FATEC.
+ * Tant qu'une valeur est vide, le bloc correspondant n'est pas affiché : aucun texte provisoire en ligne.
+ */
+export const pendingInfo: {
+  /** Citation du fondateur sur la vision de la FATEC (une ou deux phrases). */
+  founderQuote: T | null;
+  /** Courte biographie du fondateur : parcours, diplômes, année de fondation. */
+  founderBio: T | null;
+  /** Horaires du secrétariat, ex. { fr: 'Lun–Ven, 8h–18h', en: 'Mon–Fri, 8am–6pm' }. */
+  officeHours: T | null;
+  /** Date limite de dépôt des dossiers, ex. { fr: '15/09/2026', en: 'September 15, 2026' }. */
+  applicationDeadline: T | null;
+  /** Numéros de don Mobile Money, ex. { name: 'M-Pesa', number: '+243 81 000 0000' }. */
+  mobileMoney: { name: string; number: string }[];
+} = {
+  founderQuote: null,
+  founderBio: null,
+  officeHours: null,
+  applicationDeadline: null,
+  mobileMoney: []
+};
+
 /**
  * Adresse publique du site (origine seule, sans le préfixe basePath, déjà inclus dans les chemins).
  * GitHub Pages : fournie au build par NEXT_PUBLIC_SITE_URL (voir .github/workflows/deploy.yml).

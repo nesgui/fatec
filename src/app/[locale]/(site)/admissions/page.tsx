@@ -86,7 +86,7 @@ export default function AdmissionsPage({ params }: Props) {
       </section>
 
       {/* Pièces et informations demandées */}
-      <section className="section section-alt">
+      <section className="section section-alt" id="pieces">
         <div className="container">
           <div className="row g-4 g-lg-5">
             <div className="col-lg-7">

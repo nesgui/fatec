@@ -86,6 +86,13 @@ export const faculty: { department: T; members: string[] }[] = [
 export const doctorsCount = new Set(faculty.flatMap((d) => d.members.filter((m) => m.endsWith('PhD')))).size;
 
 /**
+ * Témoignages d'anciens étudiants (accueil). La section n'apparaît que s'il y en a au moins un :
+ * uniquement de vrais témoignages, avec l'accord de la personne.
+ * Exemple : { quote: { fr: '…', en: '…' }, name: 'Prénom Nom', role: { fr: 'Pasteur · Licence 2022', en: 'Pastor · Bachelor’s 2022' } }
+ */
+export const testimonials: { quote: T; name: string; role: T }[] = [];
+
+/**
  * Photos de la vie académique (cérémonies, enseignements), transmises par la FATEC.
  * Ordre et `wide` choisis pour remplir la galerie sans trou : 2 portraits (2 rangées), 1 paysage large (2 colonnes), 2 paysages.
  */
