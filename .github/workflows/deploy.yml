@@ -24,9 +24,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -41,7 +41,7 @@ jobs:
           sed -i '/^export const instant = false;$/d' "src/app/[locale]/(site)/[...rest]/page.tsx"
 
       - id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Export statique
         env:
@@ -54,9 +54,12 @@ jobs:
           npx next build
           node scripts/static-extras.mjs
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
+          # Depuis la v4, les fichiers commençant par un point sont exclus par défaut.
+          # out/.nojekyll est indispensable : sans lui, GitHub Pages ignore le dossier _next (CSS et JS).
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -66,4 +69,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
