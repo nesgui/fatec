@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { use } from 'react';
 import { useTranslations } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 
 import { PageHero } from '@/components/site/blocks';
 import { academicYear, applicationFeeUsd, applicationFormUrl, requiredDocuments } from '@/config/academics';
+import { asset } from '@/config/paths';
 import { siteConfig, whatsappUrl } from '@/config/site';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
@@ -60,11 +62,31 @@ export default function AdmissionsPage({ params }: Props) {
             </a>
             <p className="text-muted small mt-2 mb-0">{t('formNote')}</p>
           </div>
+
+          {/* Affiche officielle + renvoi vers les conditions propres à chaque programme */}
+          <div className="row g-4 align-items-center mt-4" data-reveal="stagger">
+            <div className="col-sm-5 col-lg-4">
+              <Image
+                src={asset('/images/inscription-2026-2027.jpg')}
+                alt={t('posterAlt')}
+                width={1080}
+                height={1080}
+                sizes="(min-width: 992px) 33vw, (min-width: 576px) 40vw, 100vw"
+                className="admissions-poster"
+              />
+            </div>
+            <div className="col-sm-7 col-lg-8">
+              <p className="mb-3">{t('byProgram')}</p>
+              <Link href="/formations" className="btn btn-outline-primary">
+                {t('byProgramLink')} <i className="ph ph-arrow-right ms-1" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Pièces et informations demandées */}
-      <section className="section section-alt">
+      <section className="section section-alt" id="pieces">
         <div className="container">
           <div className="row g-4 g-lg-5">
             <div className="col-lg-7">
@@ -120,7 +142,7 @@ export default function AdmissionsPage({ params }: Props) {
                 {wa && (
                   <p className="mt-3 mb-0">
                     {t('contactWhatsapp')}{' '}
-                    <a href={wa} target="_blank" rel="noopener noreferrer" className="fw-semibold">
+                    <a href={wa} target="_blank" rel="noopener noreferrer" className="fw-semibold d-inline-block text-nowrap">
                       <i className="ph ph-whatsapp-logo me-1" aria-hidden="true" />
                       {siteConfig.phone}
                     </a>

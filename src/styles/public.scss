@@ -10,7 +10,9 @@ $logo-red: #b22222; // rouge du logo
 $gold: #b0660a; // ocre (« Onction » dans le cercle des valeurs) : accents
 $gold-text: #8f5208; // ocre foncé, lisible en petit texte sur fond clair
 $cream: #fdf8f3; // fond
-$sand: #fbe6d2; // pêche de la brochure : sections alternées
+$sand: #f7e4d4; // pêche de la brochure : sections alternées
+$rust: #a43c1f; // surtitres de la maquette
+$espresso: #2e1a16; // bandeaux sombres (appel à candidater)
 $ink: #231d19; // texte
 
 $primary: $brand;
@@ -27,8 +29,8 @@ $headings-font-weight: 600;
 $font-size-base: 1.125rem; // 18 px : lisible pour tous les âges
 $line-height-base: 1.65;
 
-$border-radius: 0.375rem;
-$border-radius-lg: 0.5rem;
+$border-radius: 0.5rem;
+$border-radius-lg: 1rem; // cartes arrondies de la maquette
 $btn-padding-y: 0.75rem;
 $btn-padding-x: 1.5rem;
 $btn-font-weight: 600;
@@ -49,6 +51,7 @@ $transition-collapse: height 0.25s cubic-bezier(0.23, 1, 0.32, 1);
   --gold-text: #{$gold-text};
   --logo-red: #{$logo-red};
   --sand: #{$sand};
+  --rust: #{$rust};
   --ink: #{$ink};
   --header-h: 76px;
 
@@ -100,10 +103,12 @@ h3 {
 
 .eyebrow {
   display: block;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--gold-text);
-  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rust);
+  margin-bottom: 0.75rem;
 }
 
 .section {
@@ -113,7 +118,8 @@ h3 {
   background: var(--sand);
 }
 .section-title {
-  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  font-size: clamp(2rem, 4.2vw, 2.75rem);
+  font-weight: 700;
   margin-bottom: 0.75rem;
 }
 .lead-muted {
@@ -227,83 +233,6 @@ h3 {
   }
 }
 
-// ---- 4. Bandeau d'accueil -------------------------------------------
-.hero {
-  position: relative;
-  color: #fff;
-  min-height: min(88vh, 760px);
-  min-height: min(88svh, 760px); // ne saute pas quand la barre d'adresse mobile bouge
-  display: flex;
-  align-items: center;
-  // Aplat bordeaux de la brochure. TODO : une vraie photo de la faculté le moment venu :
-  // background: linear-gradient(rgba($brand-dark, 0.8), rgba($brand-dark, 0.8)), url('/images/hero.jpg') center / cover;
-  background: $brand-dark;
-  overflow: hidden;
-
-  .hero-watermark {
-    position: absolute;
-    right: 6%;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 78%;
-    width: auto;
-    opacity: 0.14;
-    pointer-events: none;
-  }
-
-  // Espace en bas : la carte des coordonnées chevauche le bandeau de 3,5rem.
-  padding-block: 4rem 7rem;
-
-  h1 {
-    font-size: clamp(2.2rem, 5vw, 3.6rem);
-    line-height: 1.12;
-    max-width: 20ch;
-  }
-  .hero-text {
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
-    max-width: 34rem;
-    opacity: 0.92;
-  }
-  .eyebrow {
-    color: #f3d9a6;
-    font-size: 1.1rem;
-  }
-  .btn-light {
-    color: var(--brand-dark);
-  }
-}
-
-// ---- 5. Bandeau horaires --------------------------------------------
-.times-bar {
-  position: relative;
-  z-index: 2;
-  margin-top: -3.5rem;
-
-  .times-card {
-    background: #fff;
-    border-radius: $border-radius-lg;
-    border: 1px solid rgba($ink, 0.12);
-    padding: 1.5rem 1.75rem;
-  }
-  .time-item {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-  .time-label {
-    font-size: 0.9rem;
-    color: $secondary;
-    margin: 0;
-  }
-  .time-value {
-    font-weight: 700;
-    margin: 0;
-  }
-  a.time-value {
-    text-decoration: none;
-  }
-}
-
 // ---- 6. Cartes --------------------------------------------------------
 .feature-card {
   height: 100%;
@@ -325,6 +254,62 @@ h3 {
 .contact-card a {
   font-weight: 600;
   text-decoration: none;
+}
+
+// Pastille d'icône commune (coordonnées, contact, soutien) : même forme que celles de l'accueil
+.icon-chip {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+.icon-chip-lg {
+  width: 56px;
+  height: 56px;
+  font-size: 1.7rem;
+}
+
+// Page Contact : adresse en grande carte avec photo, autres moyens en lignes compactes
+.contact-address {
+  padding: 0;
+  overflow: hidden;
+  > .d-flex {
+    padding: 1.75rem 2rem 2rem;
+  }
+}
+.contact-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 442 / 146;
+  object-fit: cover;
+}
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: auto;
+  padding: 1.25rem 1.5rem;
+}
+.contact-label {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $secondary;
+  margin-bottom: 0.15rem;
+  letter-spacing: 0;
+}
+.contact-row p {
+  font-size: 1.15rem;
+}
+.min-width-0 {
+  min-width: 0;
 }
 
 .empty-state {
@@ -417,7 +402,10 @@ h3 {
   color: inherit;
   text-decoration: none;
   .feature-card {
-    transition: border-color 0.15s ease;
+    transition:
+      border-color 200ms var(--ease-out),
+      box-shadow 200ms var(--ease-out),
+      translate 200ms var(--ease-out);
   }
   h3 {
     text-decoration: underline 1px transparent;
@@ -425,9 +413,12 @@ h3 {
     transition: text-decoration-color 0.15s ease;
   }
   // Survol réservé aux souris : au doigt, l'état resterait « collé » après le tap.
+  // La carte se soulève de 3 px : elle se lit comme cliquable, sans effet de manège.
   @media (hover: hover) and (pointer: fine) {
     &:hover .feature-card {
       border-color: var(--brand);
+      translate: 0 -3px;
+      box-shadow: 0 14px 30px -18px rgba($ink, 0.4);
     }
     &:hover h3 {
       text-decoration-color: currentColor;
@@ -435,21 +426,110 @@ h3 {
   }
 }
 .program-card {
+  // Colonne flexible : les badges de durée s'alignent en bas de chaque carte d'une même rangée
+  display: flex;
+  flex-direction: column;
   h3 {
     font-size: 1.4rem;
+  }
+  > .d-flex:last-child {
+    margin-top: auto;
+    margin-bottom: 0 !important;
   }
 }
 .program-level {
   display: block;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--gold-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rust);
   margin-bottom: 0.15rem;
 }
 .program-spec-title {
   font-weight: 600;
   margin-bottom: 0.5rem;
   color: var(--ink) !important;
+}
+// ---- Formations : détail repliable (ProgramDetails.tsx) -----------------------
+// Téléphone : replié derrière un bouton ; la hauteur s'anime via grid-template-rows 0fr → 1fr.
+// À partir de 768 px : toujours ouvert, bouton masqué, et le détail remplit la carte
+// pour que les conditions d'admission restent calées en bas.
+.program-details-toggle {
+  display: none;
+}
+@media (max-width: 767.98px) {
+  .program-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; // replié : ni lu par les lecteurs d'écran, ni atteignable au clavier
+    transition:
+      grid-template-rows 280ms var(--ease-out),
+      visibility 0s linear 280ms;
+    &.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 280ms var(--ease-out),
+        visibility 0s;
+    }
+  }
+  .program-details-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .program-details-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.25rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid rgba($brand, 0.25);
+    border-radius: $border-radius;
+    background: transparent;
+    color: var(--brand);
+    font-weight: 600;
+    font-size: 1rem;
+    i {
+      transition: rotate 280ms var(--ease-out);
+    }
+    &[aria-expanded='true'] i {
+      rotate: 180deg;
+    }
+    &:active {
+      background: rgba($brand, 0.06);
+    }
+  }
+  // Ouvert : le filet du titre « Conditions d'admission » suffit, pas d'espace inutile au-dessus
+  .program-details.is-open + .program-details-toggle {
+    margin-top: 1rem;
+  }
+}
+@media (min-width: 768px) {
+  .program-details,
+  .program-details-inner {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .program-details,
+  .program-details.is-open,
+  .program-details-toggle i {
+    transition: none;
+  }
+}
+
+// Conditions d'admission : séparées par un filet et calées en bas de la carte,
+// pour qu'elles tombent à la même hauteur sur toute une rangée.
+.program-admission-title {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba($ink, 0.1);
 }
 .program-specs {
   list-style: none;
@@ -543,6 +623,11 @@ h3 {
   display: grid;
   gap: 1rem;
   max-width: 52rem;
+  // Grand écran : deux colonnes, la liste n'occupe plus la moitié gauche seulement
+  @media (min-width: 992px) {
+    max-width: none;
+    grid-template-columns: repeat(2, 1fr);
+  }
   li {
     counter-increment: art;
     position: relative;
@@ -575,24 +660,48 @@ h3 {
 
 // ---- 7. Pages intérieures -------------------------------------------
 .page-hero {
+  position: relative;
+  overflow: hidden;
   background: var(--sand);
   padding-block: clamp(3rem, 7vw, 5rem);
+  border-bottom: 1px solid rgba($brand, 0.08);
   h1 {
     font-size: clamp(2.2rem, 5vw, 3.2rem);
+  }
+  // Filigrane du logo, rogné par le bas du bandeau : présence de la marque sans voler la vedette au titre
+  .page-hero-watermark {
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    height: 150%;
+    width: auto;
+    translate: 0 -40%;
+    opacity: 0.07;
+    pointer-events: none;
   }
 }
 
 // ---- 8. Pied de page --------------------------------------------------
 .site-footer {
-  background: #3a0e07; // bordeaux très foncé, comme le bandeau de la brochure
+  background: #2b1310; // brun très foncé de la maquette
   color: rgba(#fff, 0.75);
   padding-block: 4rem 2rem;
   font-size: 1rem;
 
   h2 {
-    font-size: 1.1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
     color: #fff;
     margin-bottom: 1rem;
+  }
+  .footer-logo {
+    height: 54px;
+    width: auto;
+    margin-bottom: 1.25rem;
+  }
+  .footer-name {
+    color: #fff;
+    margin-bottom: 0.4rem;
   }
   a {
     color: rgba(#fff, 0.85);
@@ -619,7 +728,7 @@ h3 {
     }
   }
   .footer-values {
-    color: #f3c9a4;
+    color: rgba(#fff, 0.55);
     font-weight: 500;
   }
   address {
@@ -687,33 +796,11 @@ h3 {
   }
 }
 
-// ---- Entrée du bandeau d'accueil (une fois par visite) -----------------
-// La carte d'Afrique glisse en place, le titre se compose, le texte et les boutons
-// suivent, puis la carte des coordonnées vient se poser sur le bandeau.
-// Remplissage `backwards` : état de départ pendant le délai, aucun style laissé après.
-.hero {
-  .hero-watermark {
-    animation: drift-in 900ms var(--ease-out) backwards;
-  }
-  .eyebrow {
-    animation: fade 350ms ease-out backwards;
-  }
-  h1 {
-    animation: type-in 600ms var(--ease-out) 40ms backwards;
-  }
-  .hero-text {
-    animation: rise 420ms var(--ease-out) 200ms backwards;
-  }
-  .hero-actions {
-    animation: rise 420ms var(--ease-out) 280ms backwards;
-  }
-}
-.times-bar .times-card {
-  animation: land 500ms var(--ease-out) 340ms backwards;
-}
-
 // ---- En-tête des pages intérieures : même geste, plus court ------------
 .page-hero {
+  .page-hero-watermark {
+    animation: fade 700ms ease-out backwards;
+  }
   h1 {
     animation: type-in 480ms var(--ease-out) backwards;
   }
@@ -777,12 +864,12 @@ a .ph-arrow-up-right {
 
 // ---- Mouvement réduit : des fondus, aucun déplacement ------------------
 @media (prefers-reduced-motion: reduce) {
-  .hero .hero-watermark,
-  .hero .eyebrow,
-  .hero h1,
-  .hero .hero-text,
-  .hero .hero-actions,
-  .times-bar .times-card,
+  .home-hero .hero-badge,
+  .home-hero h1,
+  .home-hero .hero-text,
+  .home-hero .hero-actions,
+  .home-hero .hero-address,
+  .stats-bar .stats-card,
   .page-hero h1,
   .page-hero .eyebrow,
   .page-hero .lead-muted {
@@ -790,6 +877,9 @@ a .ph-arrow-up-right {
   }
   .site-header .navbar-nav .nav-link::after {
     transition: none;
+  }
+  .card-link:hover .feature-card {
+    translate: none;
   }
   a:hover .ph-arrow-right,
   a:hover .ph-arrow-up-right {
@@ -994,33 +1084,67 @@ select {
 
 // ---- Téléphones (sous 576 px) ------------------------------------------------
 @media (max-width: 575.98px) {
-  // Bandeau d'accueil : hauteur dictée par le contenu, pour voir les coordonnées sans faire défiler
-  .hero {
-    min-height: 0;
-    padding-block: 3rem 6rem;
-    h1 {
-      font-size: clamp(2rem, 9vw, 2.4rem);
+  // Boutons : 16 px sur téléphone, pour que le libellé et sa flèche tiennent sur une ligne
+  .btn {
+    font-size: 1rem;
+  }
+  .btn-lg {
+    font-size: 1.1rem;
+    width: 100%;
+  }
+  // Boutons isolés dans le contenu (Admissions, Formations…) : pleine largeur, comme ceux du bandeau
+  .section .btn-outline-primary,
+  .section .btn-primary:not(.btn-sm) {
+    width: 100%;
+  }
+
+  // Cartes « icône + titre + texte » (étapes d'inscription, dons) : icône à gauche du titre,
+  // au lieu d'une ligne entière pour elle seule. Les cartes raccourcissent d'un tiers.
+  .steps .feature-card,
+  .card-inline-sm {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+    > :not(:first-child) {
+      grid-column: 2;
     }
-    // Le nom complet est déjà dans l'en-tête juste au-dessus : on ne le répète pas sur un petit écran
-    .eyebrow {
-      display: none;
+    > :first-child {
+      grid-row: 1;
+      margin-bottom: 0 !important;
+    }
+    // Le texte reprend toute la largeur sous la ligne icône + titre
+    > p:last-child {
+      grid-column: 1 / -1;
+      margin-top: 0.5rem;
+    }
+    h3 {
+      margin-bottom: 0;
     }
   }
+
   // Boutons principaux empilés en pleine largeur : cibles larges, à portée du pouce
   .hero-actions .btn,
-  .cta-band .btn {
+  .cta-band .btn,
+  .apply-band .btn {
     width: 100%;
   }
   .cta-band .d-flex.flex-wrap {
     flex-direction: column;
   }
 
-  .times-bar .times-card {
-    padding: 1.25rem;
-  }
-
   .feature-card {
     padding: 1.5rem;
+  }
+  // La règle .feature-card ci-dessus remettrait une marge autour de la photo : elle reste bord à bord
+  .contact-address {
+    padding: 0;
+  }
+  .contact-address > .d-flex {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+  .contact-row {
+    padding: 1rem 1.25rem;
   }
   .page-hero h1 {
     font-size: clamp(2rem, 9vw, 2.4rem);
@@ -1031,6 +1155,13 @@ select {
     flex-direction: column;
     align-items: flex-start;
     gap: 1.5rem;
+    > div {
+      width: 100%;
+    }
+    // Boutons empilés en pleine largeur, comme ceux du bandeau d'accueil
+    .d-flex.flex-wrap > .btn {
+      width: 100%;
+    }
     .founder-photo {
       width: 140px;
       height: 140px;
@@ -1046,8 +1177,9 @@ select {
     i {
       margin-top: 0.2rem;
     }
+    // Le libellé prend toute la ligne (moins l'icône) : le badge passe dessous au lieu de l'écraser
     > span:not(.badge-required) {
-      flex: 1 1 0;
+      flex: 1 1 calc(100% - 2.05rem);
       min-width: 0;
     }
     .badge-required {
@@ -1090,5 +1222,818 @@ select {
       max-width: 22rem;
       scroll-snap-align: start;
     }
+  }
+}
+
+// =====================================================================
+//  11. Contenus du prospectus : formations détaillées, équipe, galerie
+// =====================================================================
+.program-card h3 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+}
+.program-format {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink) !important;
+  i {
+    color: var(--gold-text);
+    margin-top: 0.2rem;
+  }
+}
+.program-admission {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+  li {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    color: $secondary;
+  }
+  i {
+    flex: none;
+    color: var(--gold);
+    margin-top: 0.2rem;
+  }
+}
+
+.prospectus-card {
+  height: auto;
+  border-color: rgba($brand, 0.3);
+}
+.prospectus-icon {
+  flex: none;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--brand);
+}
+
+// Fondateur : chiffre clé du corps professoral
+.faculty-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.3rem;
+  color: var(--brand);
+  i {
+    font-size: 1.6rem;
+    color: var(--gold);
+  }
+}
+
+// ---- Équipe ----------------------------------------------------------------
+.person-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid rgba($ink, 0.12);
+  border-radius: $border-radius-lg;
+}
+.person-initials {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--sand);
+  color: var(--brand);
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.person-name {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.person-role {
+  margin: 0.15rem 0 0;
+  font-size: 0.95rem;
+  color: var(--gold-text);
+  font-weight: 600;
+}
+.team-subtitle {
+  font-size: 1.5rem;
+  color: var(--brand);
+  margin-bottom: 1rem;
+}
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  li {
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba($ink, 0.08);
+  }
+}
+.team-role {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+.faculty-dept {
+  height: 100%;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba($ink, 0.12);
+  h4 {
+    font-size: 1.1rem;
+    color: var(--brand);
+    margin-bottom: 0.5rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 0.95rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+}
+
+// ---- Galerie ----------------------------------------------------------------
+// Grille sans trou : portraits sur deux rangées, un paysage sur deux colonnes (4 colonnes × 2 rangées,
+// puis 2 colonnes × 4 rangées sur tablette et téléphone).
+.life-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 240px;
+  grid-auto-flow: dense;
+  gap: 0.75rem;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $border-radius-lg;
+  }
+  .is-portrait {
+    grid-row: span 2;
+    object-position: top;
+  }
+  .is-wide {
+    grid-column: span 2;
+    object-position: center 12%; // photo de groupe : garder les têtes et les toques dans le cadre
+  }
+  @media (max-width: 991.98px) {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 170px;
+  }
+  @media (max-width: 575.98px) {
+    grid-auto-rows: 130px;
+    gap: 0.5rem;
+  }
+}
+
+.admissions-poster {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 10px 30px rgba($ink, 0.15);
+}
+// Bouton du prospectus : sur une ligne à partir de 768 px, peut passer à la ligne sur téléphone
+.prospectus-btn {
+  flex: none;
+  @media (min-width: 768px) {
+    white-space: nowrap;
+  }
+  @media (max-width: 767.98px) {
+    width: 100%;
+  }
+}
+
+// =====================================================================
+//  12. Accueil (maquette de décembre 2026, dossier /maquette)
+// =====================================================================
+
+// ---- 1. Accroche sur photo du campus ------------------------------------
+.home-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  background-color: $brand-dark;
+  // Espace en bas : la carte des chiffres clés chevauche le bandeau.
+  padding-block: clamp(4rem, 9vw, 6.5rem) clamp(7rem, 11vw, 8.5rem);
+
+  // Photo basse définition (TODO config/site.ts) : un léger flou masque la pixellisation sous le voile.
+  .home-hero-bg {
+    z-index: -2;
+    object-fit: cover;
+    filter: blur(2px) saturate(1.1);
+    transform: scale(1.04);
+  }
+  // Voile bordeaux, plus dense côté texte
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(#4a1209, 0.93) 0%, rgba(#5e170b, 0.82) 45%, rgba($brand, 0.55) 100%);
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6.4vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-bottom: 1.5rem;
+  }
+  .hero-accent {
+    display: block;
+    color: #f3c48b;
+  }
+  .hero-text {
+    font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+    max-width: 40rem;
+    color: rgba(#fff, 0.9);
+    margin-bottom: 2rem;
+  }
+  .btn-light {
+    color: var(--brand-dark);
+  }
+  .btn-outline-light {
+    border-color: rgba(#fff, 0.55);
+  }
+  .hero-address {
+    margin: 1.75rem 0 0;
+    font-size: 0.95rem;
+    color: rgba(#fff, 0.72);
+  }
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(#fff, 0.3);
+  background: rgba(#fff, 0.1);
+  backdrop-filter: blur(6px);
+  font-size: 0.95rem;
+}
+.hero-badge-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #3fd07a;
+  box-shadow: 0 0 0 4px rgba(#3fd07a, 0.25);
+}
+
+// ---- 2. Chiffres clés -----------------------------------------------------
+.stats-bar {
+  position: relative;
+  z-index: 2;
+  margin-top: -4.25rem;
+}
+.stats-card {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 22px 44px -26px rgba($ink, 0.45);
+  .stat {
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    + .stat {
+      border-left: 1px solid rgba($ink, 0.08);
+    }
+  }
+  .stat-value {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(2.4rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--brand);
+  }
+  .stat-label {
+    margin: 0.35rem 0 0;
+    font-size: 0.98rem;
+    color: $secondary;
+  }
+  @media (max-width: 767.98px) {
+    grid-template-columns: repeat(2, 1fr);
+    .stat:nth-child(3) {
+      border-left: 0;
+    }
+    .stat:nth-child(n + 3) {
+      border-top: 1px solid rgba($ink, 0.08);
+    }
+  }
+}
+
+// ---- 3. Formations en parcours ---------------------------------------------
+.chip-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  li {
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: #f8e1d0;
+    color: var(--brand-dark);
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+}
+.cycle-card {
+  display: flex;
+  flex-direction: column;
+  h3 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0.2rem 0 0.9rem;
+  }
+  > p {
+    margin-bottom: 1.5rem;
+  }
+}
+.cycle-step {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.6rem;
+  border-radius: 50%;
+  background: var(--brand-dark);
+  color: #fff;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.more-link {
+  margin-top: auto;
+  font-weight: 700;
+  color: var(--brand);
+  i {
+    display: inline-block;
+    transition: translate 200ms var(--ease-out);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-link:hover .more-link i {
+    translate: 3px 0;
+  }
+}
+// Pointillés dorés entre les étapes du parcours (une seule rangée, à partir de 1200 px)
+@media (min-width: 1200px) {
+  .cycle-row > div {
+    position: relative;
+    + div::before {
+      content: '';
+      position: absolute;
+      top: 3.25rem;
+      left: -0.75rem;
+      width: 1.5rem;
+      border-top: 2px dashed var(--gold);
+    }
+  }
+}
+.school-card {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0.2rem 0 0.75rem;
+  }
+}
+.icon-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 0.75rem;
+  background: #f8e1d0;
+  color: var(--brand);
+  font-size: 1.75rem;
+}
+.perk-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.75rem;
+  color: $secondary;
+  font-size: 1rem;
+  li::before {
+    content: '✓';
+    margin-right: 0.4rem;
+    font-weight: 700;
+    color: var(--rust);
+  }
+}
+
+// ---- 4. Mission et valeurs ------------------------------------------------
+.value-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+.value-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  strong {
+    font-size: 1rem;
+  }
+  span:last-child {
+    font-size: 0.9rem;
+    color: $secondary;
+  }
+}
+.value-letter {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--brand);
+}
+.benefit-card {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+  padding: 1.4rem 1.5rem;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  p {
+    margin: 0;
+    color: $secondary;
+  }
+}
+
+// ---- 5. Preuve sociale --------------------------------------------------------
+.testimonial {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  blockquote {
+    flex: 1;
+    margin: 0 0 1.5rem;
+    &::before {
+      content: '“';
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 3rem;
+      line-height: 0.8;
+      color: var(--gold);
+    }
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    small {
+      display: block;
+      color: $secondary;
+    }
+  }
+}
+.home-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: repeat(2, 165px);
+  gap: 0.85rem;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: $border-radius-lg;
+  }
+  .is-big {
+    grid-row: span 2;
+    object-position: center 15%; // photo de groupe : garder les visages
+  }
+  .is-portrait {
+    object-position: center 20%;
+  }
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px repeat(2, 130px);
+    .is-big {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+// ---- 6. Fondateur et enseignants --------------------------------------------
+.founder-section {
+  background: #5a1a10;
+  color: #fff;
+  .eyebrow {
+    color: #f3c48b;
+  }
+  .faculty-stat {
+    color: #fff;
+    margin: 1.25rem 0 0;
+    i {
+      color: #f3c48b;
+    }
+  }
+}
+.founder-portrait {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 24px 50px -24px rgba(#000, 0.6);
+}
+.founder-quote {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+}
+.founder-bio {
+  max-width: 42rem;
+  color: rgba(#fff, 0.8);
+}
+.founder-name {
+  margin: 0;
+  font-weight: 700;
+}
+.founder-role {
+  margin: 0;
+  font-size: 0.95rem;
+  color: rgba(#fff, 0.72);
+}
+.teacher-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: 100%;
+  padding: 1rem 1.1rem;
+  border-radius: $border-radius-lg;
+  border: 1px solid rgba(#fff, 0.14);
+  background: rgba(#fff, 0.06);
+  .person-initials {
+    background: rgba(#fff, 0.14);
+    color: #fff;
+  }
+  strong {
+    display: block;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+  small {
+    color: rgba(#fff, 0.7);
+    font-size: 0.88rem;
+  }
+}
+
+// ---- 7. Inscription en 4 étapes ---------------------------------------------
+.step-card {
+  h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+}
+.step-big {
+  display: block;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.apply-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 1.75rem 2.25rem;
+  border-radius: $border-radius-lg;
+  background: $espresso;
+  color: #fff;
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+    font-weight: 700;
+    margin: 0;
+  }
+  p {
+    margin: 0;
+    color: rgba(#fff, 0.78);
+  }
+  .btn-light {
+    color: var(--brand-dark);
+  }
+}
+
+// ---- 8. Campus et contact -----------------------------------------------------
+.visit-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: #fff;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 22px 44px -30px rgba($ink, 0.4);
+  @media (max-width: 991.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+.visit-body {
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+}
+.visit-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+  display: grid;
+  gap: 1.1rem;
+  li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  i {
+    font-size: 1.3rem;
+    color: var(--logo-red);
+    margin-top: 0.15rem;
+  }
+  strong {
+    display: block;
+    color: var(--ink);
+  }
+  a {
+    text-decoration: none;
+  }
+}
+.visit-photo {
+  position: relative;
+  min-height: 20rem;
+  img {
+    object-fit: cover;
+  }
+}
+.visit-pin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1rem;
+  border-radius: $border-radius;
+  background: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px -10px rgba($ink, 0.5);
+  i {
+    color: var(--logo-red);
+  }
+}
+
+// ---- 9. Dons -------------------------------------------------------------------
+.donate-card {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem 3rem;
+  align-items: center;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border-radius: $border-radius-lg;
+  background: linear-gradient(120deg, #93391f 0%, #6b1f12 55%, #561409 100%);
+  color: #fff;
+  h2 {
+    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  p {
+    color: rgba(#fff, 0.85);
+    margin-bottom: 1rem;
+  }
+  @media (max-width: 991.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+.donate-more {
+  font-weight: 700;
+  color: #f3c48b;
+  text-decoration: none;
+  &:hover {
+    color: #fff;
+  }
+}
+.donate-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: $border-radius;
+    background: rgba(#fff, 0.1);
+  }
+  a {
+    color: #fff;
+    text-decoration: none;
+    min-width: 0;
+  }
+}
+
+// ---- Entrée du bandeau d'accueil (une fois par visite) --------------------------
+.home-hero {
+  .hero-badge {
+    animation: fade 350ms ease-out backwards;
+  }
+  h1 {
+    animation: type-in 600ms var(--ease-out) 40ms backwards;
+  }
+  .hero-text {
+    animation: rise 420ms var(--ease-out) 200ms backwards;
+  }
+  .hero-actions {
+    animation: rise 420ms var(--ease-out) 280ms backwards;
+  }
+  .hero-address {
+    animation: fade 400ms ease-out 360ms backwards;
+  }
+}
+.stats-bar .stats-card {
+  animation: land 500ms var(--ease-out) 340ms backwards;
+}
+
+// ---- Téléphones -------------------------------------------------------------------
+@media (max-width: 575.98px) {
+  .home-hero h1 {
+    font-size: clamp(2.3rem, 11vw, 2.8rem);
+  }
+  .hero-badge {
+    font-size: 0.85rem;
+  }
+  .value-tiles {
+    gap: 0.5rem;
+  }
+  .value-tile {
+    padding: 1rem 0.4rem;
+  }
+  .school-card,
+  .benefit-card {
+    gap: 0.9rem;
+  }
+  .icon-tile {
+    width: 46px;
+    height: 46px;
+    font-size: 1.4rem;
+  }
+  .apply-band {
+    padding: 1.5rem;
+    > .d-flex {
+      width: 100%;
+      flex-direction: column;
+    }
+  }
+  .founder-portrait {
+    max-width: 14rem;
   }
 }

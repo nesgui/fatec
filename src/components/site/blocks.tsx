@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
+import ProgramDetails from './ProgramDetails';
 import type { Program } from '@/config/academics';
 import { siteConfig } from '@/config/site';
 import type { Locale } from '@/i18n/routing';
@@ -9,7 +10,17 @@ import type { Locale } from '@/i18n/routing';
 export function PageHero({ title, intro, eyebrow }: { title: string; intro?: string; eyebrow?: string }) {
   return (
     <section className="page-hero">
-      <div className="container">
+      {/* Filigrane du logo : rappelle l'identité de la FATEC sur chaque page intérieure */}
+      <Image
+        src={siteConfig.logo.color}
+        alt=""
+        width={369}
+        height={397}
+        className="page-hero-watermark d-none d-md-block"
+        style={{ width: 'auto' }}
+        loading="eager"
+      />
+      <div className="container position-relative">
         {eyebrow && <span className="eyebrow">{eyebrow}</span>}
         <h1>{title}</h1>
         {intro && <p className="lead-muted mt-3 mb-0">{intro}</p>}
@@ -44,12 +55,19 @@ export function FounderBlock({ locale, eyebrow, children }: { locale: Locale; ey
   const common = useTranslations('Common');
   return (
     <div className="founder" data-reveal="stagger">
-      <Image src={siteConfig.founder.photo} alt={siteConfig.founder.name} width={230} height={230} className="founder-photo" />
+      <Image
+        src={siteConfig.founder.photo}
+        alt={siteConfig.founder.name}
+        width={600}
+        height={600}
+        sizes="180px"
+        className="founder-photo"
+      />
       <div>
         <span className="eyebrow">{eyebrow}</span>
         <h2 className="section-title mb-1">{siteConfig.founder.name}</h2>
         <p className="lead-muted mb-4">
-          {common('founder')}, {siteConfig.name[locale]}
+          {common('founderAndDean')}, {siteConfig.name[locale]}
         </p>
         {children}
       </div>
@@ -93,19 +111,14 @@ export function CampusBlock({ locale, title }: { locale: Locale; title?: string 
   );
 }
 
-/** Carte d'une formation. `compact` : version courte pour l'accueil. */
+/** Carte d'une formation. `compact` : version courte (accueil) : niveau, nom, durée. */
 export function ProgramCard({ program, locale, compact = false }: { program: Program; locale: Locale; compact?: boolean }) {
   const t = useTranslations('ProgramsPage');
-  const specLabel = program.id === 'langues' ? t('languages') : t('specializations');
 
   return (
     <article className="feature-card program-card">
-      <div className="d-flex align-items-start gap-3 mb-3">
-        <div>
-          <span className="program-level">{program.level[locale]}</span>
-          <h3 className="mb-0">{program.name[locale]}</h3>
-        </div>
-      </div>
+      <span className="program-level">{program.level[locale]}</span>
+      <h3 className="mb-3">{program.name[locale]}</h3>
       {(program.duration || program.online) && (
         <div className="d-flex flex-wrap gap-2 mb-3">
           {program.duration && (
@@ -120,17 +133,61 @@ export function ProgramCard({ program, locale, compact = false }: { program: Pro
           )}
         </div>
       )}
-      {program.description && <p className="mb-3">{program.description[locale]}</p>}
-      {!compact && program.specializations && (
+      {!compact && (
         <>
-          <p className="program-spec-title">{specLabel}</p>
-          <ul className="program-specs">
-            {program.specializations.map((s) => (
-              <li key={s.fr}>{s[locale]}</li>
-            ))}
-          </ul>
+          <p className="mb-3">{program.description[locale]}</p>
+          {/* Détail repliable sur téléphone, toujours ouvert à partir de 768 px */}
+          <ProgramDetails showLabel={t('showDetails')} hideLabel={t('hideDetails')}>
+            {program.format && (
+              <p className="program-format mb-3">
+                <i className="ph ph-calendar-blank" aria-hidden="true" /> {program.format[locale]}
+              </p>
+            )}
+            {program.list && (
+              <>
+                <p className="program-spec-title">
+                  {t(program.list.kind)} ({program.list.items.length})
+                </p>
+                <ul className="program-specs mb-3">
+                  {program.list.items.map((s) => (
+                    <li key={s.fr}>{s[locale]}</li>
+                  ))}
+                </ul>
+              </>
+            )}
+            <p className="program-spec-title program-admission-title">{t('admission')}</p>
+            <ul className="program-admission">
+              {program.admission.map((a) => (
+                <li key={a.fr}>
+                  <i className="ph ph-check-circle" aria-hidden="true" />
+                  {a[locale]}
+                </li>
+              ))}
+            </ul>
+          </ProgramDetails>
         </>
       )}
     </article>
+  );
+}
+
+/** Une personne : nom et fonction. */
+export function PersonCard({ name, role }: { name: string; role: string }) {
+  const initials = name
+    .replace(/^(Rév\.|Past\.|Pasteur)\s+(Dr\s+)?/, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('');
+  return (
+    <div className="person-card">
+      <span className="person-initials" aria-hidden="true">
+        {initials}
+      </span>
+      <div>
+        <p className="person-name">{name}</p>
+        <p className="person-role">{role}</p>
+      </div>
+    </div>
   );
 }
