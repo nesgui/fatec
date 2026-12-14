@@ -38,9 +38,9 @@ export const siteConfig = {
   // Numéro WhatsApp au format international, chiffres seulement (lien wa.me).
   // TODO : confirmer avec la FATEC que ce numéro est bien sur WhatsApp. Mettre '' pour masquer le bouton.
   whatsapp: '243811711189',
-  // TODO : passer à une adresse @fatecrdc.org dès qu'elle existe (plus crédible qu'une adresse Gmail).
+  // TODO : passer à une adresse @fatec-rdc.com dès qu'elle existe (plus crédible qu'une adresse Gmail).
   email: 'fatecrdc@gmail.com',
-  website: 'https://www.fatecrdc.org'
+  website: 'https://fatec-rdc.com'
 } as const;
 
 type T = { fr: string; en: string };

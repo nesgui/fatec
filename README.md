@@ -58,19 +58,29 @@ Passer de l'un à l'autre recharge la page complètement : utiliser un simple `<
 - Les composants React-Bootstrap à sous-composants (`Card.Header`, `Navbar.Toggle`…) doivent être utilisés
   dans un fichier marqué `'use client'`.
 
-## Hébergement de démonstration : GitHub Pages
+## Hébergement : VPS Contabo
 
-Le site public est publié automatiquement sur **https://nesgui.github.io/fatec/** à chaque push sur `master`
-(workflow `.github/workflows/deploy.yml`). GitHub Pages ne sert que des fichiers statiques, donc cette version :
+Le site est en production sur **https://fatec-rdc.com** (et `www.`), sur un VPS Contabo sous Ubuntu 24.04 (77.216.250.62) :
 
-- est un export statique (`NEXT_PUBLIC_STATIC_EXPORT=1`, préfixe `NEXT_PUBLIC_BASE_PATH=/fatec`) ;
-- n'a pas de proxy : la racine redirige vers `/fr/` ou `/en/` (`scripts/static-extras.mjs`) ;
-- garde les mêmes URL dans les deux langues (`/en/la-faculte` au lieu de `/en/about`) ;
-- ne publie pas l'espace d'administration.
+- Node.js 22 ; le dépôt est cloné dans `/var/www/fatec` et construit en mode serveur (`npm run build`, sans export statique) ;
+- PM2 lance le site (processus `fatec`, port 3000) et le relance au redémarrage du serveur ;
+- Nginx sert de reverse proxy (`/etc/nginx/sites-available/fatec`), avec HTTPS Let's Encrypt (certbot, renouvellement automatique) ;
+- **`/fr/admin` et `/en/admin` renvoient 404 dans Nginx** tant que l'authentification (étape 2) n'existe pas.
+  Supprimer la ligne `location ~ ^/(fr|en)/admin` de la configuration Nginx une fois `/admin` protégé.
 
-L'hébergement définitif (étape 5), avec base de données et administration, nécessitera un serveur Node.js.
+Mettre le site à jour (sur le serveur, en root) :
 
-Tester l'export en local (sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`) : retirer temporairement `src/proxy.ts`,
+```bash
+cd /var/www/fatec && git pull && npm ci && npm run build && pm2 restart fatec
+```
+
+### Ancienne démo GitHub Pages (désactivée)
+
+L'export statique publié sur `nesgui.github.io/fatec` est arrêté depuis le 14/12/2026 : Pages est supprimé
+et le workflow `.github/workflows/deploy.yml` est désactivé. Pour le relancer : réactiver le workflow
+(`gh workflow enable`) puis réactiver Pages (source « GitHub Actions ») dans les paramètres du dépôt.
+
+Tester l'export statique en local (sous Git Bash, préfixer par `MSYS_NO_PATHCONV=1`) : retirer temporairement `src/proxy.ts`,
 le dossier `(admin)` et la ligne `export const instant = false;` de `(site)/[...rest]/page.tsx`, puis `NEXT_PUBLIC_STATIC_EXPORT=1 NEXT_PUBLIC_BASE_PATH=/fatec npx next build && node scripts/static-extras.mjs`.
 
 ## Avancement
