@@ -62,17 +62,33 @@ Passer de l'un à l'autre recharge la page complètement : utiliser un simple `<
 
 Le site est en production sur **https://fatec-rdc.com** (et `www.`), sur un VPS Contabo sous Ubuntu 24.04 (77.216.250.62) :
 
-- Node.js 22 ; le dépôt est cloné dans `/var/www/fatec` et construit en mode serveur (`npm run build`, sans export statique) ;
-- PM2 lance le site (processus `fatec`, port 3000) et le relance au redémarrage du serveur ;
+- Node.js 22 ; chaque version est clonée et construite en mode serveur (sans export statique) dans
+  `/var/www/fatec-releases/<date>-<commit>/` ; `/var/www/fatec` est un lien vers la version en ligne ;
+- PM2 lance le site depuis `/var/www/fatec` (processus `fatec`, port 3000) et le relance au redémarrage du serveur ;
 - Nginx sert de reverse proxy (`/etc/nginx/sites-available/fatec`), avec HTTPS Let's Encrypt (certbot, renouvellement automatique) ;
 - **`/fr/admin` et `/en/admin` renvoient 404 dans Nginx** tant que l'authentification (étape 2) n'existe pas.
   Supprimer la ligne `location ~ ^/(fr|en)/admin` de la configuration Nginx une fois `/admin` protégé.
 
-Mettre le site à jour (sur le serveur, en root) :
+### Déploiement automatique
 
-```bash
-cd /var/www/fatec && git pull && npm ci && npm run build && pm2 restart fatec
-```
+**Chaque push sur `master` met le site en ligne** (workflow `.github/workflows/deploy-production.yml`, 3 à 4 min) :
+
+1. GitHub Actions se connecte au serveur avec la clé du secret `DEPLOY_SSH_KEY`. Cette clé ne peut lancer
+   qu'une commande, `/usr/local/bin/fatec-deploy` (`restrict,command=…` dans `/root/.ssh/authorized_keys`).
+2. Le script ([scripts/deploy/fatec-deploy.sh](scripts/deploy/fatec-deploy.sh)) clone `master` dans un nouveau dossier,
+   lance `npm ci` et `npm run build`, puis bascule le lien `/var/www/fatec` et redémarre PM2.
+3. Si le build échoue, le site en ligne ne change pas. Si la nouvelle version ne répond pas sur `/fr`, le script revient
+   à la précédente. Dans les deux cas le workflow passe en rouge (l'onglet **Actions** de GitHub affiche le journal).
+
+Les 3 dernières versions sont gardées. Autres usages :
+
+- relancer un déploiement : onglet **Actions → Déploiement production → Run workflow** (case « force » pour reconstruire) ;
+- à la main, sur le serveur : `fatec-deploy` (ou `fatec-deploy force`) ;
+- revenir à une version précédente, sur le serveur :
+  `ls /var/www/fatec-releases` puis `ln -sfn /var/www/fatec-releases/<dossier> /var/www/fatec && pm2 restart fatec`.
+
+Le script du serveur n'est pas mis à jour par le déploiement : après une modification de
+`scripts/deploy/fatec-deploy.sh`, le recopier dans `/usr/local/bin/fatec-deploy`.
 
 ### Ancienne démo GitHub Pages (désactivée)
 

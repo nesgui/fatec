@@ -1,0 +1,61 @@
+# Déploie le site en production (https://fatec-rdc.com, VPS Contabo) à chaque push sur master.
+#
+# Le build se fait sur le serveur, par le script /usr/local/bin/fatec-deploy (copie : scripts/deploy/fatec-deploy.sh).
+# La clé SSH du secret DEPLOY_SSH_KEY ne peut lancer que ce script (commande forcée dans authorized_keys) :
+# même volée, elle ne donne pas accès au serveur.
+# Si le build échoue, le site en ligne ne change pas ; ce workflow passe alors en rouge.
+name: Déploiement production
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Reconstruire même si la dernière version est déjà en ligne
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# Jamais deux déploiements en même temps ; un push pendant un déploiement attend son tour.
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+env:
+  HOST: 77.216.250.62
+  # Clé publique du serveur (vérifiée le 14/12/2026, SHA256:fSETdMW7UktnGv05qhiOBRcQETPxbus2C1vvPqOzlkQ).
+  # À mettre à jour si le VPS est réinstallé.
+  HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPG9X4yoTivDV4tpZxfqGTwDxZHx3NvXt9N9xT7RKcu/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: production
+      url: https://fatec-rdc.com
+    steps:
+      - name: Préparer la connexion SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$HOST $HOST_KEY" > ~/.ssh/known_hosts
+
+      - name: Déployer sur le serveur
+        run: |
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o ServerAliveInterval=30 \
+            "root@$HOST" "${{ inputs.force && 'force' || '' }}"
+
+      - name: Vérifier le site public
+        run: |
+          for path in /fr /en; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://fatec-rdc.com$path")
+            echo "https://fatec-rdc.com$path → $code"
+            [ "$code" = 200 ] || exit 1
+          done
